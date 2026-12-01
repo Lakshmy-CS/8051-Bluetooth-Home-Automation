@@ -1,0 +1,55 @@
+C51 COMPILER V9.60.7.0   MAINTRIAL                                                         04/07/2026 05:15:05 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE MAINTRIAL
+OBJECT MODULE PLACED IN .\Objects\maintrial.obj
+COMPILER INVOKED BY: D:\Keil\C51\BIN\C51.EXE maintrial.c ROM(SMALL) OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\
+                    -Listings\maintrial.lst) TABS(2) OBJECT(.\Objects\maintrial.obj)
+
+line level    source
+
+   1          //#include <reg51.h>
+   2          
+   3          //void delay(unsigned int count) {
+   4          //    unsigned int i, j;
+   5          //    for(i=0; i<count; i++)
+   6          //        for(j=0; j<1275; j++);
+   7          //}
+   8          
+   9          //void main() {
+  10          //    // 1. Setup UART (9600 Baud @ 11.0592MHz)
+  11          //    TMOD = 0x20; 
+  12          //    TH1  = 0xFD; 
+  13          //    SCON = 0x50; 
+  14          //    TR1  = 1;    
+  15          
+  16          //    while(1) {
+  17          //        // --- BLINK HEARTBEAT ---
+  18          //        P2 = 0x01;  // LED ON
+  19          //        delay(100);
+  20          //        P2 = 0x00;  // LED OFF
+  21          //        delay(100);
+  22          
+  23          //        // --- SERIAL ECHO ---
+  24          //        if (RI) {
+  25          //            RI = 0;
+  26          //            SBUF = SBUF; // ECHO: Send back what you received
+  27          //            while(TI==0); // Wait for transmission to finish
+  28          //            TI = 0;
+  29          //        }
+  30          //    }
+  31          //}
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =   ----    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)

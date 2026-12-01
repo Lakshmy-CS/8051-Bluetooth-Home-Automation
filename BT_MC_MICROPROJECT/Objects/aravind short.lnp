@@ -1,0 +1,4 @@
+".\Objects\STARTUP.obj",
+".\Objects\ARA.obj" 
+TO ".\Objects\aravind short" 
+PRINT(".\Listings\aravind short.m51")

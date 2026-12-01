@@ -1,0 +1,299 @@
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                    04/01/2026  11:17:24  PAGE 1
+
+
+BL51 BANKED LINKER/LOCATER V6.22.4.0, INVOKED BY:
+D:\KEIL\C51\BIN\BL51.EXE .\Objects\STARTUP.obj, .\Objects\ARA.obj TO .\Objects\aravind short PRINT (.\Listings\aravind s
+>> hort.m51)
+
+
+MEMORY MODEL: SMALL
+
+
+INPUT MODULES INCLUDED:
+  .\Objects\STARTUP.obj (?C_STARTUP)
+  .\Objects\ARA.obj (ARA)
+
+
+LINK MAP OF MODULE:  .\Objects\aravind short (?C_STARTUP)
+
+
+            TYPE    BASE      LENGTH    RELOCATION   SEGMENT NAME
+            -----------------------------------------------------
+
+            * * * * * * *   D A T A   M E M O R Y   * * * * * * *
+            REG     0000H     0008H     ABSOLUTE     "REG BANK 0"
+            IDATA   0008H     0001H     UNIT         ?STACK
+
+            * * * * * * *   C O D E   M E M O R Y   * * * * * * *
+            CODE    0000H     0003H     ABSOLUTE     
+                    0003H     07FDH                  *** GAP ***
+            CODE    0800H     003AH     UNIT         ?PR?MAIN?ARA
+            CODE    083AH     0031H     UNIT         ?PR?ROW_FINDER2?ARA
+            CODE    086BH     0031H     UNIT         ?PR?ROW_FINDER3?ARA
+            CODE    089CH     0031H     UNIT         ?PR?ROW_FINDER4?ARA
+            CODE    08CDH     002FH     UNIT         ?PR?ROW_FINDER1?ARA
+            CODE    08FCH     0027H     UNIT         ?PR?_MSDELAY?ARA
+            CODE    0923H     001BH     UNIT         ?PR?LCD_INIT?ARA
+            CODE    093EH     0012H     UNIT         ?PR?_LCD_CMD?ARA
+            CODE    0950H     0012H     UNIT         ?PR?_LCD_DATA?ARA
+            CODE    0962H     000CH     UNIT         ?C_C51STARTUP
+
+
+
+OVERLAY MAP OF MODULE:   .\Objects\aravind short (?C_STARTUP)
+
+
+SEGMENT
+  +--> CALLED SEGMENT
+---------------------
+?C_C51STARTUP
+  +--> ?PR?MAIN?ARA
+
+?PR?MAIN?ARA
+  +--> ?PR?LCD_INIT?ARA
+  +--> ?PR?_MSDELAY?ARA
+  +--> ?PR?ROW_FINDER1?ARA
+  +--> ?PR?ROW_FINDER2?ARA
+  +--> ?PR?ROW_FINDER3?ARA
+  +--> ?PR?ROW_FINDER4?ARA
+
+?PR?LCD_INIT?ARA
+  +--> ?PR?_MSDELAY?ARA
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  04/01/2026  11:17:24  PAGE 2
+
+
+  +--> ?PR?_LCD_CMD?ARA
+
+?PR?_MSDELAY?ARA
+  +--> ?PR?_LCD_CMD?ARA
+
+?PR?ROW_FINDER1?ARA
+  +--> ?PR?_LCD_DATA?ARA
+  +--> ?PR?LCD_INIT?ARA
+
+?PR?_LCD_DATA?ARA
+  +--> ?PR?_MSDELAY?ARA
+
+?PR?ROW_FINDER2?ARA
+  +--> ?PR?_LCD_DATA?ARA
+
+?PR?ROW_FINDER3?ARA
+  +--> ?PR?_LCD_DATA?ARA
+
+?PR?ROW_FINDER4?ARA
+  +--> ?PR?_LCD_DATA?ARA
+
+
+
+SYMBOL TABLE OF MODULE:  .\Objects\aravind short (?C_STARTUP)
+
+  VALUE           TYPE          NAME
+  ----------------------------------
+
+  -------         MODULE        ?C_STARTUP
+  C:0962H         SEGMENT       ?C_C51STARTUP
+  I:0008H         SEGMENT       ?STACK
+  C:0000H         PUBLIC        ?C_STARTUP
+  D:00E0H         SYMBOL        ACC
+  D:00F0H         SYMBOL        B
+  D:0083H         SYMBOL        DPH
+  D:0082H         SYMBOL        DPL
+  N:0000H         SYMBOL        IBPSTACK
+  N:0100H         SYMBOL        IBPSTACKTOP
+  N:0080H         SYMBOL        IDATALEN
+  C:0965H         SYMBOL        IDATALOOP
+  N:0000H         SYMBOL        PBPSTACK
+  N:0100H         SYMBOL        PBPSTACKTOP
+  N:0000H         SYMBOL        PDATALEN
+  N:0000H         SYMBOL        PDATASTART
+  N:0000H         SYMBOL        PPAGE
+  N:0000H         SYMBOL        PPAGEENABLE
+  D:00A0H         SYMBOL        PPAGE_SFR
+  D:0081H         SYMBOL        SP
+  C:0962H         SYMBOL        STARTUP1
+  N:0000H         SYMBOL        XBPSTACK
+  N:0000H         SYMBOL        XBPSTACKTOP
+  N:0000H         SYMBOL        XDATALEN
+  N:0000H         SYMBOL        XDATASTART
+  C:0000H         LINE#         126
+  C:0962H         LINE#         133
+  C:0964H         LINE#         134
+  C:0965H         LINE#         135
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  04/01/2026  11:17:24  PAGE 3
+
+
+  C:0966H         LINE#         136
+  C:0968H         LINE#         185
+  C:096BH         LINE#         196
+  -------         ENDMOD        ?C_STARTUP
+
+  -------         MODULE        ARA
+  C:0000H         SYMBOL        _ICE_DUMMY_
+  D:0090H         PUBLIC        P1
+  D:00A0H         PUBLIC        P2
+  B:0090H.7       PUBLIC        R1
+  D:00B0H         PUBLIC        P3
+  B:0090H.6       PUBLIC        R2
+  B:0090H.5       PUBLIC        R3
+  B:0090H.4       PUBLIC        R4
+  C:0800H         PUBLIC        main
+  C:0950H         PUBLIC        _lcd_data
+  C:093EH         PUBLIC        _lcd_cmd
+  C:0923H         PUBLIC        lcd_init
+  B:00B0H.4       PUBLIC        e
+  B:00B0H.2       PUBLIC        rs
+  C:08CDH         PUBLIC        row_finder1
+  C:083AH         PUBLIC        row_finder2
+  C:086BH         PUBLIC        row_finder3
+  B:00B0H.3       PUBLIC        rw
+  C:089CH         PUBLIC        row_finder4
+  C:0903H         PUBLIC        _msdelay
+  B:0090H.3       PUBLIC        C1
+  B:0090H.2       PUBLIC        C2
+  B:0090H.1       PUBLIC        C3
+  B:0090H.0       PUBLIC        C4
+  C:08FCH         SYMBOL        L?0044
+  -------         PROC          L?0043
+  -------         ENDPROC       L?0043
+  C:08FCH         SYMBOL        L?0044
+  -------         PROC          _MSDELAY
+  D:0006H         SYMBOL        time
+  -------         DO            
+  D:0004H         SYMBOL        i
+  D:0002H         SYMBOL        j
+  -------         ENDDO         
+  C:0903H         LINE#         23
+  C:0903H         LINE#         24
+  C:0903H         LINE#         26
+  C:090DH         LINE#         27
+  C:0922H         LINE#         28
+  -------         ENDPROC       _MSDELAY
+  -------         PROC          _LCD_CMD
+  D:0007H         SYMBOL        command
+  C:093EH         LINE#         31
+  C:093EH         LINE#         32
+  C:093EH         LINE#         33
+  C:0940H         LINE#         34
+  C:0942H         LINE#         35
+  C:0944H         LINE#         36
+  C:0946H         LINE#         37
+  C:094DH         LINE#         38
+  C:094FH         LINE#         39
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  04/01/2026  11:17:24  PAGE 4
+
+
+  -------         ENDPROC       _LCD_CMD
+  -------         PROC          _LCD_DATA
+  D:0007H         SYMBOL        disp_data
+  C:0950H         LINE#         42
+  C:0950H         LINE#         43
+  C:0950H         LINE#         44
+  C:0952H         LINE#         45
+  C:0954H         LINE#         46
+  C:0956H         LINE#         47
+  C:0958H         LINE#         48
+  C:095FH         LINE#         49
+  C:0961H         LINE#         50
+  -------         ENDPROC       _LCD_DATA
+  -------         PROC          LCD_INIT
+  C:0923H         LINE#         53
+  C:0923H         LINE#         54
+  C:0923H         LINE#         55
+  C:0925H         LINE#         56
+  C:0928H         LINE#         57
+  C:092AH         LINE#         58
+  C:092DH         LINE#         59
+  C:092FH         LINE#         60
+  C:0932H         LINE#         61
+  C:0937H         LINE#         62
+  -------         ENDPROC       LCD_INIT
+  -------         PROC          ROW_FINDER1
+  C:08CDH         LINE#         66
+  C:08CDH         LINE#         67
+  C:08CDH         LINE#         68
+  C:08D5H         LINE#         70
+  C:08DDH         LINE#         71
+  C:08E0H         LINE#         72
+  C:08E5H         LINE#         73
+  C:08E8H         LINE#         74
+  C:08EDH         LINE#         75
+  C:08F0H         LINE#         76
+  C:08F5H         LINE#         77
+  C:08F8H         LINE#         78
+  C:08FBH         LINE#         79
+  -------         ENDPROC       ROW_FINDER1
+  -------         PROC          ROW_FINDER2
+  C:083AH         LINE#         82
+  C:083AH         LINE#         83
+  C:083AH         LINE#         84
+  C:0842H         LINE#         86
+  C:084AH         LINE#         87
+  C:084DH         LINE#         88
+  C:0852H         LINE#         89
+  C:0855H         LINE#         90
+  C:085AH         LINE#         91
+  C:085DH         LINE#         92
+  C:0862H         LINE#         93
+  C:0865H         LINE#         94
+  C:086AH         LINE#         95
+  -------         ENDPROC       ROW_FINDER2
+  -------         PROC          ROW_FINDER3
+  C:086BH         LINE#         98
+BL51 BANKED LINKER/LOCATER V6.22.4.0                                                  04/01/2026  11:17:24  PAGE 5
+
+
+  C:086BH         LINE#         99
+  C:086BH         LINE#         100
+  C:0873H         LINE#         102
+  C:087BH         LINE#         103
+  C:087EH         LINE#         104
+  C:0883H         LINE#         105
+  C:0886H         LINE#         106
+  C:088BH         LINE#         107
+  C:088EH         LINE#         108
+  C:0893H         LINE#         109
+  C:0896H         LINE#         110
+  C:089BH         LINE#         111
+  -------         ENDPROC       ROW_FINDER3
+  -------         PROC          ROW_FINDER4
+  C:089CH         LINE#         114
+  C:089CH         LINE#         115
+  C:089CH         LINE#         116
+  C:08A4H         LINE#         118
+  C:08ACH         LINE#         119
+  C:08AFH         LINE#         120
+  C:08B4H         LINE#         121
+  C:08B7H         LINE#         122
+  C:08BCH         LINE#         123
+  C:08BFH         LINE#         124
+  C:08C4H         LINE#         125
+  C:08C7H         LINE#         126
+  C:08CCH         LINE#         127
+  -------         ENDPROC       ROW_FINDER4
+  -------         PROC          MAIN
+  C:0800H         LINE#         128
+  C:0800H         LINE#         129
+  C:0800H         LINE#         130
+  C:0803H         LINE#         131
+  C:0803H         LINE#         132
+  C:0803H         LINE#         134
+  C:080BH         LINE#         135
+  C:0813H         LINE#         136
+  C:081AH         LINE#         137
+  C:081DH         LINE#         138
+  C:0822H         LINE#         139
+  C:0825H         LINE#         140
+  C:082AH         LINE#         141
+  C:082DH         LINE#         142
+  C:0832H         LINE#         143
+  C:0835H         LINE#         144
+  C:0838H         LINE#         145
+  -------         ENDPROC       MAIN
+  -------         ENDMOD        ARA
+
+******************************************************************************
+* RESTRICTED VERSION WITH 0800H BYTE CODE SIZE LIMIT; USED: 0171H BYTE (18%) *
+******************************************************************************
+
+Program Size: data=9.0 xdata=0 code=369
+LINK/LOCATE RUN COMPLETE.  0 WARNING(S),  0 ERROR(S)

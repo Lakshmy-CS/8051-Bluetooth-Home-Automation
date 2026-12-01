@@ -1,0 +1,174 @@
+C51 COMPILER V9.60.7.0   ARA                                                               04/01/2026 11:17:24 PAGE 1   
+
+
+C51 COMPILER V9.60.7.0, COMPILATION OF MODULE ARA
+OBJECT MODULE PLACED IN .\Objects\ARA.obj
+COMPILER INVOKED BY: D:\Keil\C51\BIN\C51.EXE ARA.c OPTIMIZE(8,SPEED) BROWSE DEBUG OBJECTEXTEND PRINT(.\Listings\ARA.lst)
+                    - TABS(2) OBJECT(.\Objects\ARA.obj)
+
+line level    source
+
+   1          #include <reg51.h>
+   2          
+   3          // LCD Pin Definitions (Keil Syntax)
+   4          #define display_port P2      
+   5          sbit rs = P3^2;  
+   6          sbit rw = P3^3;  
+   7          sbit e  = P3^4; 
+   8          
+   9          // Keypad Column Definitions
+  10          sbit C1 = P1^3;
+  11          sbit C2 = P1^2;
+  12          sbit C3 = P1^1;
+  13          sbit C4 = P1^0;
+  14          
+  15          // Keypad Row Definitions
+  16          sbit R1 = P1^7;
+  17          sbit R2 = P1^6;
+  18          sbit R3 = P1^5;
+  19          sbit R4 = P1^4;
+  20          
+  21          void msdelay(unsigned int time);
+  22          
+  23          void msdelay(unsigned int time) 
+  24          {
+  25   1          unsigned i,j ;
+  26   1          for(i=0;i<time;i++)    
+  27   1          for(j=0;j<1275;j++);
+  28   1      }
+  29          void lcd_cmd(unsigned char command);
+  30          
+  31          void lcd_cmd(unsigned char command)  
+  32          {
+  33   1          display_port = command;
+  34   1          rs= 0;
+  35   1          rw=0;
+  36   1          e=1;
+  37   1          msdelay(1);
+  38   1          e=0;
+  39   1      }
+  40          void lcd_data(unsigned char disp_data);
+  41          
+  42          void lcd_data(unsigned char disp_data)  
+  43          {
+  44   1          display_port = disp_data;
+  45   1          rs= 1;
+  46   1          rw=0;
+  47   1          e=1;
+  48   1          msdelay(1);
+  49   1          e=0;
+  50   1      }
+  51           void lcd_init(void);
+  52          
+  53           void lcd_init(void)    
+  54          {
+C51 COMPILER V9.60.7.0   ARA                                                               04/01/2026 11:17:24 PAGE 2   
+
+  55   1          lcd_cmd(0x38);  
+  56   1          msdelay(10);
+  57   1          lcd_cmd(0x0F);  
+  58   1          msdelay(10);
+  59   1          lcd_cmd(0x01);  
+  60   1          msdelay(10);
+  61   1          lcd_cmd(0x81);  
+  62   1          msdelay(10);
+  63   1      }
+  64          void row_finder1(void);
+  65          
+  66          void row_finder1(void) 
+  67          {
+  68   1      R1=R2=R3=R4=1;
+  69   1      
+  70   1      C1=C2=C3=C4=0;
+  71   1      if(R1==0)
+  72   1      lcd_data('7');
+  73   1      if(R2==0)
+  74   1      lcd_data('4');
+  75   1      if(R3==0)
+  76   1      lcd_data('1');
+  77   1      if(R4==0)
+  78   1      lcd_init();
+  79   1      }
+  80          void row_finder2(void);
+  81          
+  82          void row_finder2(void) 
+  83          {
+  84   1      R1=R2=R3=R4=1;
+  85   1      
+  86   1      C1=C2=C3=C4=0;
+  87   1      if(R1==0)
+  88   1      lcd_data('8');
+  89   1      if(R2==0)
+  90   1      lcd_data('5');
+  91   1      if(R3==0)
+  92   1      lcd_data('2');
+  93   1      if(R4==0)
+  94   1      lcd_data('0');
+  95   1      }
+  96          void row_finder3(void);
+  97          
+  98          void row_finder3(void) 
+  99          {
+ 100   1      R1=R2=R3=R4=1;
+ 101   1      
+ 102   1      C1=C2=C3=C4=0;
+ 103   1      if(R1==0)
+ 104   1      lcd_data('9');
+ 105   1      if(R2==0)
+ 106   1      lcd_data('6');
+ 107   1      if(R3==0)
+ 108   1      lcd_data('3');
+ 109   1      if(R4==0)
+ 110   1      lcd_data('=');
+ 111   1      }
+ 112          void row_finder4(void);
+ 113          
+ 114          void row_finder4(void) 
+ 115          {
+ 116   1      R1=R2=R3=R4=1;
+C51 COMPILER V9.60.7.0   ARA                                                               04/01/2026 11:17:24 PAGE 3   
+
+ 117   1      
+ 118   1      C1=C2=C3=C4=0;
+ 119   1      if(R1==0)
+ 120   1      lcd_data('÷');
+ 121   1      if(R2==0)
+ 122   1      lcd_data('X');
+ 123   1      if(R3==0)
+ 124   1      lcd_data('-');
+ 125   1      if(R4==0)
+ 126   1      lcd_data('+');
+ 127   1      }
+ 128          void main(void)
+ 129          {
+ 130   1          lcd_init();
+ 131   1          while(1)
+ 132   1          {    
+ 133   2               
+ 134   2              C1=C2=C3=C4=1;
+ 135   2                R1=R2=R3=R4=0;
+ 136   2      msdelay(30);
+ 137   2                if(C1==0)
+ 138   2                row_finder1();
+ 139   2                else if(C2==0)
+ 140   2                 row_finder2();
+ 141   2                 else if(C3==0)
+ 142   2              row_finder3();
+ 143   2              else if(C4==0)
+ 144   2              row_finder4();
+ 145   2          }
+ 146   1      }
+
+
+MODULE INFORMATION:   STATIC OVERLAYABLE
+   CODE SIZE        =    354    ----
+   CONSTANT SIZE    =   ----    ----
+   XDATA SIZE       =   ----    ----
+   PDATA SIZE       =   ----    ----
+   DATA SIZE        =   ----    ----
+   IDATA SIZE       =   ----    ----
+   BIT SIZE         =   ----    ----
+END OF MODULE INFORMATION.
+
+
+C51 COMPILATION COMPLETE.  0 WARNING(S),  0 ERROR(S)
